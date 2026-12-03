@@ -28,7 +28,7 @@ CACHE_POLICY = "BackEndCachePolicy1DCE9B1B"
 ORIGIN_REQ_POLICY = "BackEndOriginRequestPolicy771345D7"
 COND_APIG = "CommonResourcesDisableS3ObjectLambdaCondition017AC33C"
 PLACEHOLDER = "${ImageOriginIdParameter}"
-TAG = "oss-compat r1"
+TAG = "oss-compat r2"
 PSEUDO = {"AWS::Region", "AWS::AccountId", "AWS::StackName", "AWS::StackId", "AWS::URLSuffix",
           "AWS::Partition", "AWS::NoValue", "AWS::NotificationARNs"}
 

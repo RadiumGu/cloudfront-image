@@ -2,7 +2,7 @@
 
 - 基线：`official/v8.1.3/dynamic-image-transformation-for-amazon-cloudfront-lambda.template`（tag v8.1.3，校验和见同目录 `SHA256SUMS`）
 - 产物：`template/dit-lambda-oss-compat.template`，由 `tools/build_template.py` 生成。不要手改产物，改函数或脚本后重新生成
-- 版本：r1，已在 AWS 东京区部署验证
+- 版本：r2。r1 已在 AWS 东京区部署验证；r2 只扩展了动图规则（WebP 动图原图），本地测试通过
 
 Lambda 代码（官方 `solutions-<region>` 桶里的代码包）、IAM 策略、其他参数和默认值都没改。
 
@@ -26,7 +26,7 @@ Lambda 代码（官方 `solutions-<region>` 桶里的代码包）、IAM 策略�
 | `resize,p_N` | `filters:proportion(N/100)` | 实测 p_30 正确 |
 | `limit` 默认 1 | 自动加 `no_upscale()` | OSS 默认不放大；`limit_0` 时不加 |
 | `quality,q_N` / `Q_N` | `filters:quality(N)` | 当前格式为 PNG/GIF 时忽略，与 OSS 一致（`SKIP_QUALITY_ON_LOSSLESS`） |
-| `format,webp/avif/jpg/jpeg/png/gif` | `filters:format(…)` | GIF → WebP 自动加 `animated(true)`，否则只剩第一帧 |
+| `format,webp/avif/jpg/jpeg/png/gif` | `filters:format(…)` | 输出为 WebP 且原图是 GIF 或 WebP（含动图 WebP）时自动加 `animated(true)`，否则只剩第一帧；输出 JPEG/PNG/AVIF 不加，避免多帧拼成长图 |
 | `auto-orient,1` | `filters:rotate()` | 按 EXIF 自动旋转 |
 | `rotate,N` | `filters:rotate(N)` | |
 | `interlace,1` | 忽略 | 无对应 |

@@ -1,5 +1,5 @@
 import cf from 'cloudfront';
-// oss-compat viewer-request function, r1.
+// oss-compat viewer-request function, r2.
 // Superset of DIT v8.1.3 apig-request-modifier.js: same Accept/query normalisation,
 // plus Aliyun OSS "x-oss-process=image/..." -> Thumbor path translation.
 // Runtime: cloudfront-js-2.0. Max size 10 KB. Keep ASCII only; the placeholder below must be
@@ -138,13 +138,18 @@ function translate(proc, uri) {
 
   var flt = [];
   if (fmt) flt.push('format(' + fmt + ')');
-  if (fmt === 'webp' && srcFmt === 'gif') flt.push('animated(true)'); // else webp keeps only the first frame
+  // DIT reads all frames only when the OUTPUT type is gif, so webp output from a gif or an
+  // animated webp source needs animated(true); DIT falls back to one page for static images.
+  // Not added for jpeg/png/avif output (all frames would be stacked into one tall image).
+  var anim = (fmt || srcFmt) === 'webp' && (srcFmt === 'gif' || srcFmt === 'webp');
+  if (anim) flt.push('animated(true)');
   if (q) flt.push('quality(' + q + ')');
   if (ratio) flt.push('proportion(' + ratio + ')');
   if (fill) flt.push('fill(' + fill + ')');
   if (stretch) flt.push('stretch()');
   if (rot) flt.push(rot);
   if ((w || h) && limit) flt.push('no_upscale()');
+  if (anim && flt.length === 1 && !(w || h)) flt = [];   // nothing else to do: serve the original
 
   var prefix = (fitIn ? '/fit-in' : '') + (w || h ? '/' + w + 'x' + h : '') + (flt.length ? '/filters:' + flt.join(':') : '');
   return { uri: prefix + uri };

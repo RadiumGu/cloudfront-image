@@ -1,6 +1,6 @@
 # 部署说明（接入现有 CloudFront）
 
-适用：模板 `template/dit-lambda-oss-compat.template`（r1）。推荐方式是把函数挂在现有的 S3 缓存行为上、按需切换回源（下称“模式 2”）。
+适用：模板 `template/dit-lambda-oss-compat.template`（r2）。推荐方式是把函数挂在现有的 S3 缓存行为上、按需切换回源（下称“模式 2”）。
 生产环境的每一步写操作都应先经负责人确认。
 
 ## 0. 先确认

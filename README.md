@@ -28,7 +28,7 @@ A CloudFront Function + CloudFormation template that lets existing Aliyun OSS im
 
 ## 快速开始
 ```bash
-node function/test/run-tests.mjs                     # 52 项
+node function/test/run-tests.mjs                     # 59 项
 python3 -I tools/build_template.py \
   official/v8.1.3/dynamic-image-transformation-for-amazon-cloudfront-lambda.template \
   function/oss-compat-request-modifier.js template/dit-lambda-oss-compat.template
@@ -37,7 +37,7 @@ python3 -I tools/build_template.py \
 
 ## 支持的 OSS 参数
 `resize`（`w_`/`h_`、`m_lfit`/`m_fill`/`m_pad`/`m_fixed`、`p_`、`limit_`，默认不放大）、`quality`（`q_`/`Q_`，PNG/GIF 上忽略，与 OSS 一致）、
-`format`（webp/avif/jpg/jpeg/png/gif，GIF → WebP 自动保留动画）、`auto-orient`、`rotate`、`interlace`（忽略）、`style/`（需要配置 `STYLES`）。
+`format`（webp/avif/jpg/jpeg/png/gif，GIF / WebP 动图输出 WebP 时自动保留动画）、`auto-orient`、`rotate`、`interlace`（忽略）、`style/`（需要配置 `STYLES`）。
 不支持的操作（`crop`、水印、`circle` 等）默认返回原图；`video/...` 返回 400。
 
 ## 实测摘要（AWS 东京区，合成测试图）

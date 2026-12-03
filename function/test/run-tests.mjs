@@ -63,7 +63,17 @@ const P = 'x-oss-process';
   t('gif -> webp keeps animation', () => assert.equal(run('/anim.gif', 'image/resize,w_400/format,webp').uri, '/400x0/filters:format(webp):animated(true):no_upscale()/anim.gif'));
   t('gif -> avif no animated flag', () => assert.equal(run('/anim.gif', 'image/resize,w_400/format,avif').uri, '/400x0/filters:format(avif):no_upscale()/anim.gif'));
   t('jpg -> webp no animated flag', () => assert.equal(run('/a.jpg', 'image/format,webp').uri, '/filters:format(webp)/a.jpg'));
-  t('gif quality ignored', () => assert.equal(run('/anim.gif', 'image/resize,w_400/quality,q_80').uri, '/400x0/filters:no_upscale()/anim.gif'));
+  t('animated webp src resize keeps animation', () => assert.equal(run('/a.webp', 'image/resize,w_400').uri, '/400x0/filters:animated(true):no_upscale()/a.webp'));
+  t('animated webp src quality only', () => assert.equal(run('/a.webp', 'image/quality,q_80').uri, '/filters:animated(true):quality(80)/a.webp'));
+  t('animated webp src -> webp explicit', () => assert.equal(run('/a.WEBP', 'image/resize,w_400/format,webp').uri, '/400x0/filters:format(webp):animated(true):no_upscale()/a.WEBP'));
+  t('webp src -> gif no flag (DIT animates gif output)', () => assert.equal(run('/a.webp', 'image/resize,w_400/format,gif').uri, '/400x0/filters:format(gif):no_upscale()/a.webp'));
+  t('webp src -> avif / jpg no flag', () => {
+    assert.equal(run('/a.webp', 'image/resize,w_400/format,avif').uri, '/400x0/filters:format(avif):no_upscale()/a.webp');
+    assert.equal(run('/a.webp', 'image/format,jpg').uri, '/filters:format(jpeg)/a.webp');
+  });
+  t('webp src no-op -> original', () => assert.equal(run('/a.webp', 'image/interlace,1').uri, '/a.webp'));
+  t('gif src no format -> no flag (DIT animates gif)', () => assert.equal(run('/anim.gif', 'image/resize,w_240').uri, '/240x0/filters:no_upscale()/anim.gif'));
+  t('gif quality ignored',() => assert.equal(run('/anim.gif', 'image/resize,w_400/quality,q_80').uri, '/400x0/filters:no_upscale()/anim.gif'));
   t('download jpg', () => assert.equal(run('/wall.png', 'image/format,jpg').uri, '/filters:format(jpeg)/wall.png'));
   t('video snapshot rejected', () => {
     const r = run('/v/home.mp4', 'video/snapshot,t_1000,f_jpg,w_800');
