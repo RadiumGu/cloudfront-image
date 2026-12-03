@@ -2,7 +2,7 @@
 
 - 基线：`official/v8.1.3/dynamic-image-transformation-for-amazon-cloudfront-lambda.template`（tag v8.1.3，校验和见同目录 `SHA256SUMS`）
 - 产物：`template/dit-lambda-oss-compat.template`，由 `tools/build_template.py` 生成。不要手改产物，改函数或脚本后重新生成
-- 版本：r2。r1 已在 AWS 东京区部署验证；r2 只扩展了动图规则（WebP 动图原图），本地测试通过
+- 版本：r2。r1 已在 AWS 东京区部署验证；r2 只扩展了动图规则（WebP 动图原图），本地测试和东京区实测都通过（WebP 动图缩放、只设质量、转 WebP 保留全部帧；静态 WebP 输出不变）
 
 Lambda 代码（官方 `solutions-<region>` 桶里的代码包）、IAM 策略、其他参数和默认值都没改。
 
